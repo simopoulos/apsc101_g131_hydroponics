@@ -44,7 +44,7 @@ While it shows Ready, open **Tools → Serial Monitor at 9600 baud** for the **t
 
 - `TANK_L`: litres of **water** in the mixing tank (about 0.090), not the container size.
 - `DRUM_GRAMS_PER_DUMP`: run `5` ten times onto a scale and divide by 10.
-- `DRUM_FILL_ANGLE` / `DRUM_DUMP_ANGLE`: the two servo angles where the drum pocket is under the hopper / over the outlet.
+- `DRUM_FILL_ANGLE` / `DRUM_DUMP_ANGLE`: set to the drum's full 0° / 180° swing. If the servo buzzes at either end, move that angle in by 5.
 - `PPM_PER_GPL`: ppm rise per g/L of your nutrient (dissolve a known amount and read TDS).
 - `V_NEUTRAL` / `V_ACIDIC`: pH volts in the pH 7.00 and 4.01 buffers.
 - `PH_DOSE_ML`: how much NaHCO₃ solution moves the pH by about 0.3.

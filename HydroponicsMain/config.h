@@ -44,7 +44,7 @@ const float TDS_TOL    = 25.0;     // finished when TDS is 175-225 ppm
 // false = normal SG90 (turns 0-180 degrees and holds an angle). Each dose = swing the drum
 //         from FILL to DUMP and back, which drops one drum-pocket of nutrient.
 // true  = continuous-rotation servo turning an auger for a set time (the old code).
-const bool SERVO_IS_CONTINUOUS = false;
+const bool SERVO_IS_CONTINUOUS = false;   // confirmed: normal SG90
 
 const float PPM_PER_GPL   = 1000.0; // ppm rise per 1 g of nutrient per litre. 9 mg in 90 mL ~ +100 ppm.  CALIBRATE
 const float DOSE_FRACTION = 0.8;    // add 80% of the estimate each time to avoid overshoot
@@ -53,8 +53,10 @@ const float MIN_RISE_PPM  = 10.0;   // a smaller rise than this = nothing came o
 const int   MAX_NUTRIENT_ATTEMPTS = 8;   // give up after this many doses (jam / empty bottle)
 
 // --- drum (normal SG90) ---
-const int   DRUM_FILL_ANGLE     = 10;    // pocket under the hopper (fills with granules)   CALIBRATE
-const int   DRUM_DUMP_ANGLE     = 170;   // pocket over the outlet (empties into the tank)   CALIBRATE
+const int   DRUM_FILL_ANGLE     = 0;     // pocket under the hopper (fills with granules)
+const int   DRUM_DUMP_ANGLE     = 180;   // pocket over the outlet (empties into the tank)
+                                         // (team: the drum swings the full 0-180. If the servo buzzes
+                                         //  at either end, move that angle in by 5.)
 const unsigned long DRUM_MOVE_MS = 700;  // time for the servo to swing between the two
 const float DRUM_GRAMS_PER_DUMP = 0.010; // grams per swing: do 10 swings onto a scale, divide by 10   CALIBRATE
 const int   MAX_DUMPS_PER_DOSE  = 10;    // cap on swings in one dose
@@ -94,7 +96,7 @@ const float PH_SENSOR_MAX = 12.0;
 // true  = diaphragm pump fills, submersible pump (sitting IN the growth tank) returns the water.
 //         This matches the build: the submersible is in the growth tank, so it can only pump out of it.
 // false = submersible fills, diaphragm returns (the old code).
-const bool FILL_WITH_DIAPHRAGM = true;
+const bool FILL_WITH_DIAPHRAGM = true;    // confirmed: diaphragm fills, submersible returns
 
 const int LEVEL_WET = HIGH;        // what LEVEL_PIN reads when the sensor's red LED is ON (water there).
                                    // Check with the test menu (l) and change to LOW if needed.
