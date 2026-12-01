@@ -35,8 +35,8 @@ const int   NUM_READINGS = 10;     // TDS readings averaged together
 const float VREF         = 5.0;    // Arduino Mega voltage
 const float WATER_TEMP   = 25.0;   // water temperature in degrees C
 
-const float TDS_TARGET = 125.0;    // snake plant spec is 50-200 ppm: aim for the middle
-const float TDS_TOL    = 50.0;     // finished when TDS is 75-175 ppm
+const float TDS_TARGET = 200.0;    // team target: 200 ppm
+const float TDS_TOL    = 25.0;     // finished when TDS is 175-225 ppm
 
 /* =====================================================================================
    Nutrient dispenser (drum dispenser v5 on the wall, SG90 servo on SERVO_2)
