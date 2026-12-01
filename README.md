@@ -38,6 +38,17 @@ While it shows Ready, open **Tools → Serial Monitor at 9600 baud** for the **t
 | `r` | empty the growth tank | runs the return pump for `RETURN_TIME_MS` |
 | `g` | start the cycle | |
 
+## Test mode (simulated sensors)
+
+To test the pumps, drum and mixer when the probes or the water are giving odd readings, set `SIMULATE_SENSORS = true` in `config.h`. Everything still really moves, but the TDS and pH **numbers are made up** so the cycle goes through every step:
+
+- TDS starts low (about 50 ppm) and pH starts inside 5.8–6.2.
+- Each drum pocket raises TDS (+35 ppm) and lowers pH (−0.15), so after the nutrients pH is below 5.8.
+- Each NaHCO₃ squirt raises pH back into 5.8–6.2.
+- The resin capsule lowers TDS by about 20% over the 120 s soak.
+
+The OLED shows **TEST MODE** at start-up and every reading is marked `[SIM]` in the Serial Monitor. **Set it back to `false` for real runs and for any results you report.**
+
 ## Tuning
 
 **Every number lives in `HydroponicsMain/config.h`** and every pin in `pins.h`. The values marked `MEASURE` / `CALIBRATE` are best guesses. Do these before the demo:

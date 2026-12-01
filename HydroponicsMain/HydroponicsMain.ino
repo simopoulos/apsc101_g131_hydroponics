@@ -105,8 +105,59 @@ void tdsPower(bool on)
   }
 }
 
+/* ---------- TEST MODE: simulated sensors (SIMULATE_SENSORS in config.h) ----------
+   The pumps, drum and mixer still really run. Only the TDS and pH NUMBERS are made up:
+   they start at SIM_START_*, each drum pocket raises TDS and lowers pH (Miracle-Gro is acidic),
+   each NaHCO3 squirt raises pH, and the resin capsule lowers TDS. Every simulated reading is
+   marked [SIM] in the Serial Monitor. Turn it OFF for real runs. */
+float simTDS = 0;
+float simPH = 0;
+
+float simNoise(float size)                 // small random wobble, like a real probe
+{
+  return random(-100, 101) / 100.0 * size;
+}
+
+void simReset()
+{
+  randomSeed(analogRead(A0) + micros());
+  simTDS = SIM_START_TDS + simNoise(10.0);
+  simPH  = SIM_START_PH + simNoise(0.1);   // starts inside the 5.8-6.2 band
+  Serial.print("[SIM] start TDS ");
+  Serial.print(simTDS, 1);
+  Serial.print(" ppm, start pH ");
+  Serial.println(simPH, 2);
+}
+
+void simNutrientPocket()                   // one drum pocket of Miracle-Gro
+{
+  if (!SIMULATE_SENSORS) return;
+  simTDS += SIM_TDS_PER_POCKET + simNoise(5.0);
+  simPH  += SIM_PH_PER_POCKET;
+}
+
+void simBakingSoda(float ml)               // one squirt of NaHCO3 solution
+{
+  if (!SIMULATE_SENSORS) return;
+  simPH  += SIM_PH_PER_ML * ml;
+  simTDS += SIM_TDS_PER_ML * ml;
+}
+
+void simResinSoak(float seconds)           // resin capsule: C = C0 * e^(-k t)
+{
+  if (!SIMULATE_SENSORS) return;
+  simTDS = simTDS * exp(-SIM_RESIN_K * seconds);
+}
+
 float readTDS()
 {
+  if (SIMULATE_SENSORS) {
+    waitMs(500);                // same pause as a real reading
+    float t = simTDS + simNoise(2.0);
+    Serial.print("[SIM] ");
+    return t;
+  }
+
   if (TDS_POWER_PIN >= 0) {
     tdsPower(true);
     waitMs(500);                // let the TDS board start up
@@ -227,6 +278,13 @@ void setup()
   showMessage("System", "Starting");
   waitMs(2000);
 
+  if (SIMULATE_SENSORS) {
+    showMessage("TEST MODE", "fake TDS/pH");
+    Serial.println("*** TEST MODE: TDS and pH readings are SIMULATED (SIMULATE_SENSORS = true) ***");
+    simReset();
+    waitMs(3000);
+  }
+
   /* gearbox model says the motor cannot drive the mixer: do not start the cycle */
   if (!gearboxOk) {
     enterFault("Gearbox");
@@ -263,6 +321,7 @@ void loop()
       /* the test menu runs one command per key; g (or the START button) starts the cycle */
       if (startPressed() || testMenuPoll()) {
         Serial.println("Starting the cycle");
+        if (SIMULATE_SENSORS) simReset();     // test mode: fresh made-up starting values
         stage = STAGE_NUTRIENTS;
       }
       break;

@@ -66,6 +66,10 @@ bool testMenuPoll()
       break;
 
     case 'p': case 'P': {
+      if (SIMULATE_SENSORS) {
+        showNumber("pH:", readPH());
+        break;
+      }
       float v = readVoltage();
       float ph = PH_NEUTRAL + slope_m * (v - V_NEUTRAL);
       Serial.print("  pH volts: ");

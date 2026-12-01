@@ -148,6 +148,7 @@ bool runCapsuleStage()
   /* return */
   showMessage("Returning", "");
   if (!returnToMixingTank()) return false;
+  simResinSoak(SOAK_TIME_S);         // test mode only: the resin lowers TDS during the soak
 
   /* read C_after */
   if (!waitMs(2000)) return false;   // let the probe settle

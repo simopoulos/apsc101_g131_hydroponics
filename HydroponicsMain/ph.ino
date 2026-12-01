@@ -29,6 +29,11 @@ float readVoltage()
 // pH_tank = 7.00 + m * (V_tank - V_neutral)
 float readPH()
 {
+  if (SIMULATE_SENSORS) {           // test mode: made-up pH
+    waitMs(300);
+    Serial.print("[SIM] ");
+    return simPH + simNoise(0.02);
+  }
   float v = readVoltage();
   return PH_NEUTRAL + slope_m * (v - V_NEUTRAL);
 }
@@ -103,6 +108,7 @@ bool runPhStage()
     pumpOn(phPump);
     waitMs(pulseMs);                  // returns early (pump already off) on emergency stop
     pumpOff(phPump);
+    simBakingSoda(pulseMs / 1000.0 * PH_PUMP_ML_S);   // test mode only
     pulses++;
 
     // 3) Mix (20 s) and settle, then loop around and re-measure

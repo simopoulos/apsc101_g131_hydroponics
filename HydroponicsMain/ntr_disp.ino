@@ -88,7 +88,9 @@ bool drumDump()
 // Drop one pocket of nutrient. Returns false if the emergency stop was pressed.
 bool dispensePocket()
 {
-    return SERVO_IS_CONTINUOUS ? drumTurn() : drumDump();
+    bool ok = SERVO_IS_CONTINUOUS ? drumTurn() : drumDump();
+    if (ok) simNutrientPocket();              // test mode only (no effect on real runs)
+    return ok;
 }
 
 // Dispense roughly `grams` of nutrient, in whole pockets.

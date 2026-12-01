@@ -19,6 +19,25 @@
 const bool WAIT_FOR_START = true;
 
 /* =====================================================================================
+   TEST MODE: simulated sensors (for testing the pumps, drum and mixer)
+   ===================================================================================== */
+// true  = the pumps, drum and mixer still REALLY run, but the TDS and pH READINGS are made up
+//         so the cycle goes through every step: TDS starts low (~50 ppm) and pH in the band,
+//         each drum pocket raises TDS and lowers pH (Miracle-Gro is acidic) until pH is below
+//         5.8, each NaHCO3 squirt raises pH back into 5.8-6.2, and the resin capsule lowers TDS.
+//         The OLED shows "TEST MODE" at start-up and every reading is marked [SIM].
+// false = real sensors. ALWAYS use false for real runs and for any results you report.
+const bool SIMULATE_SENSORS = false;
+
+const float SIM_START_TDS      = 50.0;    // ppm at the start of each cycle (+/- 10)
+const float SIM_START_PH       = 6.0;     // pH at the start of each cycle (+/- 0.1, inside 5.8-6.2)
+const float SIM_TDS_PER_POCKET = 35.0;    // ppm added by one drum pocket of Miracle-Gro
+const float SIM_PH_PER_POCKET  = -0.15;   // pH change from one drum pocket (acidic)
+const float SIM_PH_PER_ML      = 0.6;     // pH rise per mL of NaHCO3 solution
+const float SIM_TDS_PER_ML     = 4.0;     // ppm added per mL of NaHCO3 solution
+const float SIM_RESIN_K        = 0.0019;  // resin rate constant (1/s): ~20% TDS drop over a 120 s soak
+
+/* =====================================================================================
    Mixing tank
    ===================================================================================== */
 const float TANK_L = 0.090;   // litres of WATER in the mixing tank (not the container size).
