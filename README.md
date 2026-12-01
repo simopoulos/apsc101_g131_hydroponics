@@ -34,7 +34,7 @@ While it shows Ready, open **Tools → Serial Monitor at 9600 baud** for the **t
 | `4` | mixer 5 s | check the stirrer spins |
 | `5` | one nutrient dose | weigh 10 doses → `DRUM_GRAMS_PER_DUMP` |
 | `t` | read TDS | check the probe |
-| `p` | read pH + volts | calibration volts → `V_NEUTRAL`, `V_ACIDIC` |
+| `p` | read pH + volts | check the probe (should read ~7 in the pH 7 buffer) |
 | `l` | read level sensor | set `LEVEL_WET` (HIGH/LOW) |
 | `g` | start the cycle | |
 
@@ -46,7 +46,6 @@ While it shows Ready, open **Tools → Serial Monitor at 9600 baud** for the **t
 - `DRUM_GRAMS_PER_DUMP`: run `5` ten times onto a scale and divide by 10.
 - `DRUM_FILL_ANGLE` / `DRUM_DUMP_ANGLE`: set to the drum's full 0° / 180° swing. If the servo buzzes at either end, move that angle in by 5.
 - `PPM_PER_GPL`: ppm rise per g/L of your nutrient (dissolve a known amount and read TDS).
-- `V_NEUTRAL` / `V_ACIDIC`: pH volts in the pH 7.00 and 4.01 buffers.
 - `PH_DOSE_ML`: how much NaHCO₃ solution moves the pH by about 0.3.
 - `LEVEL_WET`: what `l` shows when the sensor's red LED is on.
 - `RETURN_EXTRA_MS`: how long the return pump needs to empty the tank after the water drops below the sensor.

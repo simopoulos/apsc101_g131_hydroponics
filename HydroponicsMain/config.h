@@ -71,10 +71,12 @@ const int   REV_US      = 1400;     // slow reverse
 /* =====================================================================================
    pH (NaHCO3 solution, peristaltic pump on M3)
    ===================================================================================== */
-// Calibration: run pH_A-Calibration.ino in each buffer sachet and put YOUR volts here.
-// This sensor's voltage goes DOWN as pH goes UP, so V_ACIDIC > V_NEUTRAL (negative slope, expected).
-const float V_NEUTRAL  = 1.540;    // volts in pH 7.00 buffer   CALIBRATE
-const float V_ACIDIC   = 2.093;    // volts in pH 4.01 buffer   CALIBRATE
+// Two-point slope calibration, measured by the team in the buffer sachets.
+// The code works out the slope: m = (7.00 - 4.01) / (V_NEUTRAL - V_ACIDIC), then
+// pH = 7.00 + m * (V - V_NEUTRAL). This sensor's voltage goes DOWN as pH goes UP, so the
+// slope is negative (expected).
+const float V_NEUTRAL  = 1.540;    // volts in pH 7.00 buffer (measured)
+const float V_ACIDIC   = 2.093;    // volts in pH 4.01 buffer (measured)
 const float PH_NEUTRAL = 7.00;
 const float PH_ACIDIC  = 4.01;
 
